@@ -1,0 +1,4 @@
+#!/bin/bash
+here="$(cd "$(dirname "$0")" && pwd)"
+[ -x "$here/.deps/venv/bin/python" ] || { echo "先运行 ./setup.sh" >&2; exit 1; }
+DYLD_LIBRARY_PATH="$here/.deps" exec "$here/.deps/venv/bin/python" "$here/g703.py" "$@"
